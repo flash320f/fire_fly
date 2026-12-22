@@ -3,7 +3,7 @@ title: "Firefly"
 github: "https://github.com/flash320f/fire_fly"
 description: "I am attempting to design a STM32 devboard using STM32H743VIT6. This devboard will be powerful and hopefully be used as a FC in future projects."
 created_at: "2026-11-24"
-total_time: "25h 36m"
+total_time: "42h 42m"
 ---
 
 # December 2, 2026: Set the base for schematic - power pins, nrst, boot0 and GND
@@ -146,3 +146,68 @@ some Caps are different sizes and some connectors were different sizes so their 
 
 **Total time spent: 1h 36m**
 
+# December 15, 2026: Placed the MCU, IMU and their caps!
+<!-- fabricate:entry 6385 -->
+
+Today, I placed the components or footprints in PCB editor in Kicad 10. To do this I first tweaked the settings of the PCB editor according to my needs. For a FC a 4 layer stack is ideal so going to board setup, I selected 4 layer and the board thickness to be 1.6mm. Then I set the Net classes for Power and high power rails which use 0.5 and 2mm rails.
+
+![](https://fabricate.hackclub-assets.com/edb28413c0274b35525502a7405cde8d7af943f13e89458759307b48cec10b1b/image-png/Screenshot%202026-12-15%20180641.png)
+![](https://fabricate.hackclub-assets.com/1857210f877054654745221ec24b04f921ebf1614ad621d2eb470468cb29c5af/image-png/Screenshot%202026-12-15%20180840.png)
+![](https://fabricate.hackclub-assets.com/5a61fb61e653e3e7a82749c6d72b2d24d118ea17803895317e7615b37f2249f7/image-png/Screenshot%202026-12-15%20183446.png)
+So moving on, the first thing is to make the board outline, using edge cut feature I drew a 50 by 50 rectangle for board size, then placed the holes on four corners. Placing the MCU is the most important part as it makes it really easy to route later (hopefully ^^) so I centred the board and placed MCU 25mm from both top and bottom of board. The next most imp thing is decoupling caps, so I opened my schematic and in Kicad it makes it really easy to select parts, I js clicked on the part in schematic and it got highlighted in the PCB editor.
+
+![](https://fabricate.hackclub-assets.com/f1ac02f4fb110bddd3c005c9196a33d32b34dec92f49146f1e80e076f20ca0c4/image-png/Screenshot%202026-12-15%20192523.png)
+The 100n caps need to be closer to the pin and bigger bulk decouple caps can be placed farther. So moving on to the Clock, I placed it on the left side of the MCU near to its pin. Also placed the filtering for VDDA pin which needs a ferrite bead
+
+![](https://fabricate.hackclub-assets.com/0c02953db49a2991833159919ebbae15e05de2f373802505ec42522f091a0d93/image-png/Screenshot%202026-12-15%20193405.png)
+Next I placed the IMU, currently it is on front layer but later I will place it on the back and at dead centre for accurate measures, yea! it will sit right beneath the MCU. I placed its power filtering with it and with that todays session ended!
+
+![](https://fabricate.hackclub-assets.com/6d78eb29f694ccd4ef8e56c1f83924491d2ae04ec67eedff713d938056c72a85/image-png/Screenshot%202026-12-15%20195230.png)
+Here is a 3D view of parts placed thus far, ooh and I also placed the current sense and Voltage sense caps along with Boot pin switch and reset pin switch.
+
+![](https://fabricate.hackclub-assets.com/ef7676c5312e0b696569935597831ba0cc4671be19f5782becdad94deddb8289/image-png/Screenshot%202026-12-15%20195425.png)
+
+**Total time spent: 3h 48m**
+
+# December 17, 2026: Placed the BMU, SWD (serial wire debug), power and the USB!
+<!-- fabricate:entry 6576 -->
+
+Almost all parts are placed with only SD card and some peripherals remaining, so first off I started by moving  the IMU to the back side and dead centre of the board right below the MCU. then the next step was generally to place any part and its components, so I placed the USB C connector footprint to the right of MCU according to ratlines (its pretty much guess work)
+
+![](https://fabricate.hackclub-assets.com/08d6102a236f3d5b4a5c4162c1f814f38396f1dd4cdc08f08aa5be5c59c33dae/image-png/Screenshot%202026-12-16%20210037.png)
+![](https://fabricate.hackclub-assets.com/5ef0757e37f95211fb34eb480ad6639b6fe8e64614a95d7e143fca37ecb9b140/image-png/Screenshot%202026-12-16%20212722.png)
+![](https://fabricate.hackclub-assets.com/998aa4565f00b296a682b98fee747ab2038b924f72a4c4d346a8c0f5a6cd2d2c/image-png/Screenshot%202026-12-16%20212857.png)
+The larger capacity caps can be placed farther so I adjusted the placement for more space near the MCU to help make routing easier. SO next I picked the Buck converter and placed it on front face bottom right, I will later adjust it but for now it is fine and as far from BMU and IMU so yea it is what it is. Yea before that, I placed the XT 30 connector pin to take power from Battery in, I placed it right below MCU about 23 points negative Y direction from centre.
+
+![](https://fabricate.hackclub-assets.com/d6de587b97b30ee23bd2f54a4089d149e1352199eafccc28d4666a1f428d2b68/image-png/Screenshot%202026-12-16%20223712.png)
+![](https://fabricate.hackclub-assets.com/351a7ecb6b6f3fe284c369d8576cf3a36a12d3068caff5c5ca253248cb1406da/image-png/Screenshot%202026-12-16%20224537.png)
+I ended today's session by placing the LDO after the Buck converter
+
+![](https://fabricate.hackclub-assets.com/ecbfe22ad2e5edf6e90541d0c70d7f210ad34b82319ea36686f3f2ed9afaff8b/image-png/Screenshot%202026-12-16%20224632.png)
+
+**Total time spent: 4h 42m**
+
+# December 23, 2026: Routing done, DRC ddone
+<!-- fabricate:entry 7431 -->
+
+Today, finally I completely routed the whole FC and its GND, power and all the other component pads. It was really messy with all the winter preps going. At first I placed the parts, then started to route essential and important components such as the USB which needed a differential route pair for signal integrity. Then I did the clock routing followed by all the decoupling and VDD capacitors and voltage regulator wiring. One thing to note is that it is a 50 by 50 four layer PCB because it essentially required IMU to be dead centre.
+
+![](https://fabricate.hackclub-assets.com/b0ce06ca6c0ee5bdbaf158c2a08ce8297adf3281c574273056e76d38ba9b7afa/image-png/Screenshot%202026-12-18%20180958.png)
+![](https://fabricate.hackclub-assets.com/56e5524966cb46f9d72a695fdb8eb2ce5736e863648d0bef40f1a47aab002112/image-png/Screenshot%202026-12-18%20184205.png)
+![](https://fabricate.hackclub-assets.com/27c2f0f5f184c2a6a4513859d79ad2164500517e2b35b4aeee622074958a1fc8/image-png/Screenshot%202026-12-18%20193416.png)
+
+After a lot of troubleshooting, I realized that it was gonna be hit and trial until the best way to route all the connections was used. The board setup essentially made it easy to route
+
+![](https://fabricate.hackclub-assets.com/af2a150978981f4ba99e7e7280bcf21e97c167bd9b772a380cd8b0e514f48a75/image-png/Screenshot%202026-12-18%20180057.png)
+![](https://fabricate.hackclub-assets.com/393499983a3f3662152c3639fabcfa25dfa13dd3ed5e8760cfb4ed00b226bebd/image-png/Screenshot%202026-12-18%20180425.png)
+I used a 0.6mm dia and 0.3mm hole for vias. The middle two copper layer are solid and Front Back copper layers are thermal relief copper. I tried using Freerouting but failed miserably, which wasted some of my time as well. I ended filling all the zones using vias and tweaking the zone properties in the zone manager
+
+![](https://fabricate.hackclub-assets.com/b38451866eea69943034d7f722cbce2aa6e22948363e17de664768f0963a1893/image-png/Screenshot%202026-12-23%20010358.png)
+In the end, DRC gave 87 errors, which I resolved each and got to a nice 0 errors. These were mostly zone and GND errors
+
+![](https://fabricate.hackclub-assets.com/b03f7aa38e7669746e13c61f36e43693686a83dba4f268214e4a1f5d5b724bfd/image-png/Screenshot%202026-12-23%20025544.png)
+![](https://fabricate.hackclub-assets.com/2ca6e33a0a5450e1a2685054ea6e0ead51439e26db47d48dbd35ead556c7dd68/image-png/Screenshot%202026-12-23%20024504.png)
+![](https://fabricate.hackclub-assets.com/a116bb6571a45fd9091710217ed6416671d7f5cf060440f08769746c554a9e61/image-png/Screenshot%202026-12-23%20024604.png)
+Thanks for reading all way through! nighty night!
+
+**Total time spent: 8h 36m**
