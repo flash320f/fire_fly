@@ -8,23 +8,23 @@ It is named firefly because fireflies are supercool and rare, did u know firefli
 
 ## 3D CAD
 
-[Download the STEP model](purple-pill(backup).step)
+[Download the STEP model](<3D CAD/firefly.step>)
 
-![3D-front](image-2.png)
-![3D-back](image-3.png)
+![Firefly 3D model, front view](Images/image-2.png)
+![Firefly 3D model, back view](Images/image-3.png)
 
 ## Schematic
 
-[Open the KiCad schematic](purple-pill(backup).kicad_sch)
+[Open the KiCad schematic](<Firefly FC/firefly.kicad_sch>)
 
-![Schematic](image.png)
+![Firefly flight controller schematic](Images/image.png)
 
 ## PCB
 
-[Open the KiCad PCB](purple-pill(backup).kicad_pcb)
+[Open the KiCad PCB](<Firefly FC/firefly.kicad_pcb>)
 
-![PCB-front](image-1.png)
-![PCB-back](image-4.png)
+![Firefly PCB, front view](Images/image-1.png)
+![Firefly PCB, back view](Images/image-4.png)
 
 ## Bill of Materials
 
@@ -39,4 +39,4 @@ It is named firefly because fireflies are supercool and rare, did u know firefli
 | USB-C Receptacle | USB 2.0, 16-pin |
 | MicroSD Connector | Push-pull, microSD |
 
-[View the complete BOM](BOM.csv)
+[View the complete BOM](<Gerber (production)/BOM.csv>)
