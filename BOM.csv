@@ -36,4 +36,5 @@ Telemetry-VTX,Part,15,,4.557,https://jlcpcb.com/partdetail/JST-SM04B_GHS_TB_LF_S
 47k,Part,37,,0.0629,https://jlcpcb.com/partdetail/26535-0402WGF4702TCE/C25792,UNI-ROYAL(Uniroyal Elec),Grant,,"R15,R16,R17,R18,R19",0402,C25792,Select by Customer,0402WGF4702TCE,'-55?~+155? 47k? 50V 62.5mW Thick Film Resistor ±1% ±100ppm/? 0402 Chip Resistor - Surface Mount ROHS,1.The comment (0402WGF4702TCE) of this part does not match the one (47k) provided in your BOM. Please confirm;,Basic
 105162-0001(Molex),Part,5,,3.533,https://jlcpcb.com/partdetail/MOLEX-1051620001/C3177046,MOLEX,Grant,,SD-CARD,SMD,C3177046,Select by Customer,1051620001,'-40?~+85? 1.45mm Connector and Ejector MicroSD Card (TF Card) Push-Pull SMD SD Card / Memory Card Connector ROHS,,Extended
 STM32H743VIT6,Part,5,,56.518,https://jlcpcb.com/partdetail/STMicroelectronics-STM32H743VIT6/C114409,STMicroelectronics,Grant,,STM32-H743VIT6,LQFP-100(14x14),C114409,Select by Customer,STM32H743VIT6,'-40?~+85? 1.71V~3.6V 12bit 16bit 1MB 2MB 32 Bit 480MHz 82 ARM Cortex-M7 Built-in FLASH LQFP-100(14x14) Microcontrollers (MCU/MPU/SOC) ROHS,,Extended
-Total,,,,176.5597,,,,,,,,,,,,
+JLCPCB,PCB,5,,200.00,https://cart.jlcpcb.com/shopcart/cart,JLCPCB,Grant,fabrication of board excluding the BOM parts expense,,,,,,,,
+Total,,,,376.5597,,,,,,,,,,,,
