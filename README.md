@@ -39,4 +39,4 @@ It is named firefly because fireflies are supercool and rare, did u know firefli
 | USB-C Receptacle | USB 2.0, 16-pin |
 | MicroSD Connector | Push-pull, microSD |
 
-[View the complete BOM](<Gerber (production)/BOM.csv>)
+[View the complete BOM](BOM.csv>)
